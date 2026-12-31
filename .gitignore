@@ -1,7 +1,4 @@
 node_modules
 dist
-.output
 .tanstack
-.vinxi
-.nitro
-.wrangler
+*.local
