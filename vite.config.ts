@@ -5,7 +5,7 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import path from "node:path";
 
 export default defineConfig({
-  base: "./", // relative paths: works at /wijha/ on GitHub Pages, in any folder and locally
+  base: "./", // relative paths: works at /Wijha/ on GitHub Pages, in any folder and locally
   plugins: [tanstackRouter({ target: "react" }), react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "./src") } },
 });
