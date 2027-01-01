@@ -18,8 +18,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
-    # Free GitHub Pages needs a public repository; this step is skipped while it is private.
-    if: ${{ !github.event.repository.private }}
     needs: build
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
