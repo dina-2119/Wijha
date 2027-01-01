@@ -25,9 +25,9 @@ export function AppFrame({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-3 focus:text-primary-foreground">{t("skipToContent")}</a>
+      <a href="#main-content" onClick={(event) => { event.preventDefault(); document.getElementById("main-content")?.focus(); }} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-3 focus:text-primary-foreground">{t("skipToContent")}</a>
       {hasChrome ? <AppNavigation /> : null}
-      <main id="main-content" className={`route-content ${hasChrome ? "pb-28 lg:ms-24 lg:pb-0" : ""}`}>
+      <main id="main-content" tabIndex={-1} className={`route-content outline-none ${hasChrome ? "pb-28 lg:ms-24 lg:pb-0" : ""}`}>
         <div key={path} className="page-enter">{children}</div>
       </main>
     </>
